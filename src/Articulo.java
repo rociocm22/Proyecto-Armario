@@ -64,7 +64,7 @@ public class Articulo {
     @Override
     public String toString() {
         // TODO: 33 - Devuelve una cadena sólo con el id. ej. EBOOK16
-        return id;
+        return id.toUpperCase();
     }
 
 }

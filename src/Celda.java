@@ -32,7 +32,14 @@ public class Celda {
      * @param numeroArticulo número del artículo que se quiere asignar, ej. 3 sería el atributo articulo3
      */
     public void setArticulo(Articulo articulo, int numeroArticulo) {
-        // TODO: 51 - El atributo con el número de artículo indicado en el parámetro apuntará al artículo pasado como parámetro (utiliza switch)
+        // TODO: 51 - El atributo con el número de artículo indicado en el parámetro apuntará al artículo 
+        //  pasado como parámetro (utiliza switch)
+        switch (numeroArticulo) {
+            case 1 -> articulo1 = articulo;
+            case 2 -> articulo2 = articulo;
+            case 3 -> articulo3 = articulo;
+            case 4 -> articulo4 = articulo;
+        }
     }
 
     /**
@@ -42,7 +49,13 @@ public class Celda {
      */
     public Articulo getArticulo(int numeroArticulo) {
         // TODO: 52 - Devuelve la referencia al atributo artículo que hace referencia el parámetro (utiliza switch)
-        return null;
+        return switch (numeroArticulo) {
+            case 1 -> articulo1;
+            case 2 -> articulo2;
+            case 3 -> articulo3;
+            case 4 -> articulo4;
+            default -> null;
+        };
     }
 
     /**
@@ -57,14 +70,20 @@ public class Celda {
     // region métodos privados
 
     /**
-     * Devuelve si el atributo artículo al que hace referencia el parámetro tiene el id que se indica si es que ese artículo no es null
+     * Devuelve si el atributo artículo al que hace referencia el parámetro tiene el id que se 
+     * indica si es que ese artículo no es null
      * @param id del artículo que se quiere comprobar, ej. EBOOK16
      * @param numeroArticulo número del artículo que se quiere comprobar, ej. 3 sería el atributo articulo3
      * @return
      */
     private boolean esArticulo(String id, int numeroArticulo) {
-        // TODO: 53 - Devuelve si el atributo artículo al que hace referencia el parámetro tiene el id que se indica si es que ese artículo no es null
-        return false;
+        
+        // TODO: 53 - Devuelve si el atributo artículo al que hace referencia el parámetro tiene 
+        //  el id que se indica si es que ese artículo no es null
+        return switch (numeroArticulo) {
+            case 1 -> id.equals(articulo1.getId());
+            default -> throw new IllegalStateException("Unexpected value: " + numeroArticulo);
+        };
     }
 
     /**
@@ -74,6 +93,8 @@ public class Celda {
      */
     private boolean estaVacio(int numeroArticulo) {
         // TODO: 54 - Si el atributo artículo al que hace referencia el parámetro exist (utiliza getArticulo)
+        
+        
         return true;
     }
     // endregion

@@ -54,12 +54,24 @@ public class Gui {
     public static Articulo leerArticulo() {
         // TODO: 13 - Lee el identificador, nombre y precio del artículo (los mensajes terminan alineados
         //  como en el ejemplo) y devuelve una instancia del artículo con esos valores. PENDIENTE
+        Scanner scanner = new Scanner(System.in);
+        String id = leerIdArticulo();
+        Articulo articulo = new Articulo();
+        System.out.println("Nombre del artículo: ");
+        String nombreArt = scanner.nextLine();
+        System.out.println("Precio del artículo: ");
+        double precioArt = Double.parseDouble(scanner.nextLine());
 
-        System.out.printf("%s\n" +
-                "           Nombre del artículo: articulo 33\n" +
-                "           Precio del artículo: %d", leerIdArticulo() );
+        System.out.printf("Identificador del artículo: %s\n" +
+                "       Nombre del artículo: articulo %s \n" +
+                "       Precio del artículo: %.2f", id, nombreArt, precioArt);
 
-        return new Articulo();
+        return articulo;
+    }
+
+    public static void main(String[] args) {
+        Articulo art = Gui.leerArticulo();
+
     }
 
     /**
@@ -87,8 +99,12 @@ public class Gui {
      * @return Si empieza por iniConfirmacion en mayúsculas o minúsculas devuelve true, ej. true
      */
     public static boolean leerConfirmacion(String txt, String iniConfirmacion) {
-        // TODO: 15 - Muestra un mensaje con el texto txt y lee de la entrada estándar la respuesta. Si empieza por iniConfirmacion en mayúsculas o minúsculas devuelve true.
-        return true;
+        // TODO: 15 - Muestra un mensaje con el texto txt y lee de la entrada estándar
+        //  la respuesta. Si empieza por iniConfirmacion en mayúsculas o minúsculas devuelve true.
+        Scanner scanner = new Scanner(System.in);
+        System.out.print(txt);
+        String resp = scanner.nextLine().trim();
+        return resp.toUpperCase().startsWith(iniConfirmacion.toUpperCase());
     }
 
 }
